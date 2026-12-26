@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" translate="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<title>شات الصحاب</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
+body{background:#0b141a;color:#e9edef;height:100vh;height:100dvh;display:flex;flex-direction:column}
+[hidden]{display:none!important}
+input{font-size:16px;border:none;outline:none;background:#2a3942;color:#fff;padding:13px 18px;border-radius:25px;min-width:0}
+button{font-size:16px;border:none;background:#00a884;color:#fff;padding:12px 18px;border-radius:25px;font-weight:bold}
+button.flat{background:transparent;padding:8px}
+.screen{flex:1;display:flex;flex-direction:column;min-height:0}
+header{display:flex;align-items:center;gap:10px;background:#202c33;padding:12px 14px;min-height:64px}
+header .title{flex:1}
+header small{display:block;color:#8696a0;font-weight:normal}
+.list{flex:1;overflow-y:auto}
+.row{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid #202c33}
+.row .name{flex:1;font-size:18px}
+.avatar{width:46px;height:46px;border-radius:50%;background:#00a884;display:grid;place-items:center;font-size:22px;font-weight:bold}
+.bar{display:flex;gap:8px;padding:8px;background:#111b21}
+.bar input{flex:1}
+nav{display:flex;background:#202c33}
+nav button{flex:1;background:transparent;border-radius:0;color:#8696a0;padding:14px}
+nav button.on{color:#00a884}
+#login{justify-content:center;align-items:center;gap:16px;padding:24px}
+#login input,#login button{width:100%;max-width:320px;text-align:center}
+#messages{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:6px}
+.msg{max-width:85%;align-self:flex-end;background:#202c33;padding:7px 12px;border-radius:14px;overflow-wrap:anywhere;white-space:pre-wrap}
+.msg.me{align-self:flex-start;background:#005c4b}
+.msg time{display:block;font-size:11px;color:#ffffff80;text-align:left}
+.msg audio{display:block;width:230px;max-width:100%}
+#mic.rec{background:#e53935}
+#turn{text-align:center;padding:14px;font-size:18px}
+#board{direction:ltr;display:grid;grid-template-columns:repeat(8,1fr);width:min(100vw,60vh);margin:0 auto}
+.cell{aspect-ratio:1;background:#eeeed2;display:grid;place-items:center}
+.cell.dark{background:#769656}
+.cell.sel{background:#f6f669}
+.cell.hint{box-shadow:inset 0 0 0 4px #ffb300}
+.piece{width:76%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:20px;color:gold;box-shadow:0 3px 4px #0008}
+.piece.w{background:#fafafa;color:#c79100}
+.piece.b{background:#222}
+body{background:#000}
+#chats header h1{flex:1;font-size:26px;color:#00c896}
+#search{margin:4px 14px 10px;background:#2c2c2e;flex-shrink:0}
+#stories{display:flex;gap:14px;overflow-x:auto;padding:4px 14px 10px;flex-shrink:0}
+.story{width:72px;flex-shrink:0;text-align:center;font-size:13px;color:#ccc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.story .avatar{width:68px;height:68px;font-size:28px;margin:0 auto 6px}
+.chips{display:flex;gap:8px;padding:0 14px 8px;flex-shrink:0}
+.chips button{background:#111;color:#999;padding:8px 18px}
+.chips button.on{background:#06352b;color:#2ee6b0}
+#inbox .row{border:none}
+.avatar{flex-shrink:0;color:#fff}
+.info{flex:1;min-width:0}
+.info div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.info .last{color:#999;font-size:14px;margin-top:4px}
+.unread .info div{font-weight:bold;color:#fff}
+.meta{font-size:12px;color:#999;text-align:center}
+.dot{width:11px;height:11px;border-radius:50%;background:#00c896;margin:8px auto 0}
+#ludo{background:radial-gradient(circle at top,#1d2f6f,#0a0f2c);overflow-y:auto}
+#ludo header{background:#0006}
+#players{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:10px}
+.pl{display:flex;align-items:center;gap:7px;background:#ffffff14;border:2px solid transparent;border-radius:14px;padding:6px 12px;font-size:14px}
+.pl i{width:14px;height:14px;border-radius:50%}
+.pl.on{background:#ffffff30;border-color:#fff}
+#wrap{direction:ltr;position:relative;width:min(96vw,56vh);aspect-ratio:1;margin:0 auto;flex-shrink:0;border:6px solid #f4d58d;border-radius:14px;box-shadow:0 10px 30px #000a;background:#fff}
+#ludoBoard{display:grid;grid-template-columns:repeat(15,1fr);grid-template-rows:repeat(15,1fr);width:100%;height:100%}
+.l{border:.5px solid #0002;display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;font-size:12px;color:#777}
+#center{position:absolute;left:40%;top:40%;width:20%;height:20%;background:conic-gradient(from -45deg,#43a047 0 25%,#fbc02d 0 50%,#1e88e5 0 75%,#e53935 0)}
+.base{position:absolute;width:26.6%;height:26.6%;background:#fff;border-radius:18%;box-shadow:inset 0 2px 8px #0005}
+.spot{position:absolute;width:5.4%;height:5.4%;border-radius:50%;opacity:.35}
+.t{position:absolute;width:5.6%;height:5.6%;border-radius:50%;border:2px solid #fff;box-shadow:0 3px 5px #000a,inset 0 -3px 5px #0006,inset 0 3px 4px #fff8;transition:left .13s,top .13s;transform:translate(-50%,-50%);padding:0}
+.t.can{animation:pulse .7s infinite alternate;z-index:5}
+@keyframes pulse{from{outline:2px solid #000;outline-offset:1px}to{outline:4px solid #000;outline-offset:4px;width:6.4%;height:6.4%}}
+#ludoInfo{text-align:center;padding:10px;min-height:50px}
+#roll{width:84px;height:84px;flex-shrink:0;align-self:center;margin:4px 0 16px;border-radius:20px;background:#fff;padding:12px;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);box-shadow:0 6px 0 #bbb,0 10px 20px #0008}
+#roll b{width:14px;height:14px;border-radius:50%;place-self:center}
+#roll b.p{background:#222}
+#roll:disabled{opacity:.55}
+#roll.spin{animation:spin .5s;opacity:1}
+@keyframes spin{50%{transform:rotate(180deg) scale(1.2)}100%{transform:rotate(360deg)}}
+#win{position:fixed;inset:0;background:#000c;display:grid;place-content:center;text-align:center;gap:16px;font-size:28px;z-index:20;padding:20px}
+</style>
+</head>
+<body>
+
+<form id="login" class="screen" hidden>
+  <div style="font-size:64px">💬</div>
+  <h2>شات الصحاب</h2>
+  <input id="myname" placeholder="اسمك" maxlength="20" required>
+  <button>دخول</button>
+</form>
+
+<div id="chats" class="screen" hidden>
+  <header style="background:#000"><h1>صحاب</h1><button class="flat" data-tab="friends">📝</button></header>
+  <input id="search" placeholder="🔍 حوس على صاحبك">
+  <div id="stories"></div>
+  <div class="chips"><button id="all" class="on">الكل</button><button id="unread">غير مقروءة</button></div>
+  <div class="list" id="inbox"></div>
+</div>
+
+<div id="friends" class="screen" hidden>
+  <header><div class="title"><strong>الأصدقاء</strong><small id="me"></small></div><button class="flat" id="rename">✏️</button></header>
+  <button id="newGroup" style="margin:10px 14px">👥 مجموعة جديدة</button>
+  <div class="list" id="list"></div>
+  <form class="bar" id="add"><input id="friendName" placeholder="اسم صاحبك" maxlength="20"><button>➕ زيد</button></form>
+</div>
+
+<form id="group" class="screen" hidden>
+  <header><button type="button" class="flat" id="backGroup">➡️</button><strong class="title">مجموعة جديدة</strong></header>
+  <input id="groupName" placeholder="اسم المجموعة" maxlength="30" required style="margin:12px 14px;flex-shrink:0">
+  <div class="list" id="members"></div>
+  <button style="margin:12px 14px">أنشئ المجموعة</button>
+</form>
+
+<div id="chat" class="screen" hidden>
+  <header><button class="flat" id="back">➡️</button><div class="title"><strong id="friendTitle"></strong><small id="status"></small></div></header>
+  <div id="messages"></div>
+  <form class="bar" id="send"><input id="text" placeholder="رسالة" autocomplete="off" maxlength="1000"><button type="button" id="mic">🎤</button><button>ابعث</button></form>
+</div>
+
+<div id="games" class="screen" hidden>
+  <header><strong class="title">الألعاب</strong></header>
+  <div class="list">
+    <div class="row" id="openDama"><div class="avatar">⚫</div><div class="name">الدامة<small style="display:block;color:#8696a0;font-size:13px">العب مع صاحبك عن بعد</small></div></div>
+    <div class="row" id="openLudo"><div class="avatar">🎲</div><div class="name">لودو<small style="display:block;color:#8696a0;font-size:13px">من 2 حتى لـ4 لاعبين</small></div></div>
+  </div>
+</div>
+
+<div id="ludo" class="screen" hidden>
+  <header><button class="flat" id="backLudo">➡️</button><div class="title"><strong>لودو</strong><small id="ludoStatus"></small></div><button id="ludoRestart">من جديد</button></header>
+  <div id="players"></div>
+  <div id="ludoInfo"></div>
+  <div id="wrap"><div id="ludoBoard"></div><div id="layer"></div></div>
+  <button id="roll" aria-label="ارمي النرد"></button>
+  <div id="win" hidden><div id="winText"></div><button id="winClose">سكّر</button></div>
+</div>
+
+<div id="pick" class="screen" hidden>
+  <header><button class="flat" id="backPick">➡️</button><strong class="title">مع من تلعب؟</strong></header>
+  <div class="list" id="opponents"></div>
+</div>
+
+<div id="dama" class="screen" hidden>
+  <header><button class="flat" id="backGames">➡️</button><div class="title"><strong id="vs">الدامة</strong><small id="gameStatus"></small></div><button id="restart">من جديد</button></header>
+  <div id="turn"></div>
+  <div id="board"></div>
+</div>
+
+<nav id="nav" hidden><button data-tab="chats">💬 الدردشات</button><button data-tab="friends">👥 الأصدقاء</button><button data-tab="games">🎮 الألعاب</button></nav>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const $ = id => document.getElementById(id);
+const db = window.supabase && supabase.createClient(
+  "https://qpyfuwylykphxahawqps.supabase.co",
+  "sb_publishable_gP2uq7ZXupc-3NnMyU4_6g_hJJhA5JV"
+);
+let myName = localStorage.getItem("name");
+let friends = JSON.parse(localStorage.getItem("friends") || "[]");
+let friend = null, chatKey = null, channel = null;
+const shown = new Set();
+
+function go(screen) {
+  document.querySelectorAll(".screen").forEach(s => s.hidden = s.id !== screen);
+  $("nav").hidden = !["chats", "friends", "games"].includes(screen);
+  if (screen === "chats") refresh();
+  document.querySelectorAll("#nav button").forEach(b => b.classList.toggle("on", b.dataset.tab === screen));
+}
+document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => go(b.dataset.tab));
+
+/* ===== الأصدقاء ===== */
+function drawFriends() {
+  $("me").textContent = "أنت: " + myName;
+  $("list").textContent = "";
+  if (!friends.length) $("list").innerHTML = '<p style="padding:30px;text-align:center;color:#8696a0">مازال ما زدت حتى صاحب.<br>اكتب اسمو لتحت واضغط زيد.</p>';
+  friends.forEach(f => {
+    const row = document.createElement("div"); row.className = "row";
+    const av = document.createElement("div"); av.className = "avatar"; av.textContent = f[0];
+    const name = document.createElement("div"); name.className = "name"; name.textContent = f;
+    const del = document.createElement("button"); del.className = "flat"; del.textContent = "🗑️";
+    del.onclick = e => {
+      e.stopPropagation();
+      if (!confirm("تمسح " + f + " من القائمة؟")) return;
+      friends = friends.filter(x => x !== f); saveFriends();
+    };
+    row.append(av, name, del);
+    row.onclick = () => openChat(f);
+    $("list").appendChild(row);
+  });
+}
+function saveFriends() { localStorage.setItem("friends", JSON.stringify(friends)); drawFriends(); }
+
+$("add").onsubmit = e => {
+  e.preventDefault();
+  const n = $("friendName").value.trim();
+  if (!n || n === myName || friends.includes(n)) return;
+  friends.push(n); $("friendName").value = ""; saveFriends();
+};
+$("login").onsubmit = e => {
+  e.preventDefault();
+  const n = $("myname").value.trim();
+  if (!n) return;
+  myName = n; localStorage.setItem("name", n); drawFriends(); go("chats"); watch();
+};
+$("rename").onclick = () => { $("myname").value = myName; go("login"); $("nav").hidden = true; };
+
+/* ===== القائمة الرئيسية ===== */
+const seen = JSON.parse(localStorage.getItem("seen") || "{}");
+let recent = [], onlyUnread = false, inboxChannel = null;
+const keyOf = f => JSON.stringify([myName, f].sort());
+const colors = ["#00897b", "#5e35b1", "#d81b60", "#1e88e5", "#f4511e", "#6d4c41"];
+function el(tag, cls, text) {
+  const e = document.createElement(tag); e.className = cls || "";
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+function avatar(name) {
+  const a = el("div", "avatar", name[0]);
+  a.style.background = colors[[...name].reduce((n, c) => n + c.charCodeAt(0), 0) % colors.length];
+  return a;
+}
+async function refresh() {
+  if (!db || !myName) return drawInbox();
+  drawInbox();
+  const { data } = await db.from("messages").select("*").order("id", {ascending:false}).limit(300);
+  if (data) { recent = data; drawInbox(); }
+}
+function watch() {
+  if (!db || inboxChannel) return;
+  inboxChannel = db.channel("inbox")
+    .on("postgres_changes", {event:"INSERT", schema:"public", table:"messages"}, () => { if (!$("chats").hidden) refresh(); })
+    .subscribe();
+}
+function drawInbox() {
+  const chats = {};
+  for (const f of friends) chats[keyOf(f)] = {title:f};
+  for (const m of recent) {
+    const g = groupOf(m.chat);
+    let title, pair;
+    if (g) { if (!g.m.includes(myName)) continue; title = g.n; }
+    else {
+      try { pair = JSON.parse(m.chat); } catch (e) { continue; }
+      if (!Array.isArray(pair) || !pair.includes(myName)) continue;
+      title = pair[0] === myName ? pair[1] : pair[0];
+    }
+    const c = chats[m.chat] || (chats[m.chat] = {title});
+    if (!c.last || m.id > c.last.id) c.last = m;
+  }
+  const q = $("search").value.trim().toLowerCase();
+  const keys = Object.keys(chats)
+    .filter(k => chats[k].title.toLowerCase().includes(q))
+    .sort((a, b) => (chats[b].last?.id || 0) - (chats[a].last?.id || 0));
+  $("stories").textContent = "";
+  const add = el("div", "story"); add.append(el("div", "avatar", "➕"), "زيد صاحب");
+  add.onclick = () => go("friends"); $("stories").appendChild(add);
+  friends.forEach(f => {
+    const st = el("div", "story"); st.append(avatar(f), f);
+    st.onclick = () => openChat(f); $("stories").appendChild(st);
+  });
+  $("inbox").textContent = "";
+  keys.forEach(k => {
+    const n = chats[k].title, m = chats[k].last, g = groupOf(k);
+    const isNew = m && m.name !== myName && m.id > (seen[k] || 0);
+    if (onlyUnread && !isNew) return;
+    const row = el("div", "row" + (isNew ? " unread" : "")), info = el("div", "info"), meta = el("div", "meta");
+    info.append(el("div", "", g ? "👥 " + n : n), el("div", "last", !m ? "ابدأ المحادثة 👋" : (m.name === myName ? "أنت: " : g ? m.name + ": " : "") + (m.audio_url ? "🎤 فوكال" : m.content)));
+    if (m) meta.append(new Date(m.created_at).toLocaleTimeString("fr-FR", {hour:"2-digit", minute:"2-digit"}));
+    if (isNew) meta.appendChild(el("div", "dot"));
+    row.append(avatar(n), info, meta);
+    row.onclick = () => openChat(n, k);
+    $("inbox").appendChild(row);
+  });
+  if (!$("inbox").children.length) $("inbox").appendChild(el("div", "meta", "ماكان حتى محادثة"));
+}
+$("search").oninput = drawInbox;
+
+/* ===== المجموعات ===== */
+function groupOf(key) {
+  try {
+    const g = JSON.parse(key);
+    return g && typeof g.n === "string" && Array.isArray(g.m) ? g : null;
+  } catch (e) { return null; }
+}
+$("newGroup").onclick = () => {
+  if (friends.length < 2) return alert("زيد على الأقل زوج أصحاب الأول");
+  $("groupName").value = ""; $("members").textContent = "";
+  friends.forEach(f => {
+    const row = el("label", "row"), box = el("input");
+    box.type = "checkbox"; box.value = f; box.style.cssText = "width:22px;height:22px";
+    row.append(box, avatar(f), el("div", "name", f));
+    $("members").appendChild(row);
+  });
+  go("group");
+};
+$("backGroup").onclick = () => go("friends");
+$("group").onsubmit = async e => {
+  e.preventDefault();
+  const name = $("groupName").value.trim();
+  const picked = [...document.querySelectorAll("#members input:checked")].map(x => x.value);
+  if (!name || picked.length < 2) return alert("اكتب اسم واختار زوج أصحاب على الأقل");
+  if (!db) return alert("ماكانش أنترنت");
+  const key = JSON.stringify({g:Date.now(), n:name, m:[myName, ...picked].sort()});
+  openChat(name, key);
+  await insert({name:myName, chat:key, content:"أنشأت المجموعة 👋"});
+};
+for (const id of ["all", "unread"]) $(id).onclick = () => {
+  onlyUnread = id === "unread";
+  $("all").className = onlyUnread ? "" : "on"; $("unread").className = onlyUnread ? "on" : "";
+  drawInbox();
+};
+
+/* ===== الشات ===== */
+function show(m) {
+  if (m.chat !== chatKey || shown.has(m.id)) return;
+  shown.add(m.id);
+  seen[m.chat] = Math.max(seen[m.chat] || 0, m.id);
+  localStorage.setItem("seen", JSON.stringify(seen));
+  const div = document.createElement("div");
+  div.className = "msg" + (m.name === myName ? " me" : "");
+  if (groupOf(m.chat) && m.name !== myName) {
+    const who = el("b", "", m.name); who.style.cssText = "display:block;font-size:13px;color:#2ee6b0"; div.appendChild(who);
+  }
+  if (m.audio_url) {
+    const a = document.createElement("audio");
+    a.controls = true; a.preload = "none"; a.src = m.audio_url; div.appendChild(a);
+  } else div.append(m.content);
+  const t = document.createElement("time");
+  t.textContent = new Date(m.created_at).toLocaleTimeString("fr-FR", {hour:"2-digit", minute:"2-digit"});
+  div.appendChild(t);
+  $("messages").appendChild(div);
+  $("messages").scrollTop = $("messages").scrollHeight;
+}
+async function load() {
+  const key = chatKey;
+  const { data, error } = await db.from("messages").select("*").eq("chat", key).order("id", {ascending:false}).limit(100);
+  if (error) return alert("مشكل: " + error.message);
+  if (key === chatKey) data.reverse().forEach(show);
+}
+function openChat(f, key) {
+  if (!db) return alert("ماكانش أنترنت، عاود حل التطبيق");
+  friend = f; chatKey = key || keyOf(f);
+  shown.clear(); $("messages").textContent = "";
+  const g = groupOf(chatKey);
+  $("friendTitle").textContent = g ? "👥 " + f : f; $("status").textContent = "راه يتصل...";
+  go("chat");
+  channel = db.channel("c" + Date.now())
+    .on("postgres_changes", {event:"INSERT", schema:"public", table:"messages"}, p => show(p.new))
+    .subscribe(s => { $("status").textContent = (g ? g.m.join("، ") + " · " : "") + (s === "SUBSCRIBED" ? "متصل 🟢" : "غير متصل 🔴"); if (s === "SUBSCRIBED") load(); });
+  load();
+}
+$("back").onclick = () => {
+  stopRec(false);
+  if (channel) db.removeChannel(channel);
+  channel = null; chatKey = null; go("chats");
+};
+async function insert(row) {
+  const { data, error } = await db.from("messages").insert(row).select().single();
+  if (error) { alert("ما تبعتتش: " + error.message); return false; }
+  show(data); return true;
+}
+$("send").onsubmit = async e => {
+  e.preventDefault();
+  const content = $("text").value.trim();
+  if (!content) return;
+  $("text").value = "";
+  if (!await insert({name:myName, chat:chatKey, content})) $("text").value = content;
+};
+
+/* ===== الفوكال ===== */
+let rec = null, keep = false, timer = null, asking = false;
+async function startRec() {
+  if (asking) return;
+  asking = true;
+  const key = chatKey;
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({audio:true});
+    if (key !== chatKey) { stream.getTracks().forEach(t => t.stop()); return; }
+    const chunks = [], r = new MediaRecorder(stream);
+    r.ondataavailable = e => chunks.push(e.data);
+    r.onstop = async () => {
+      stream.getTracks().forEach(t => t.stop());
+      if (!keep) return;
+      const type = (r.mimeType || "audio/webm").split(";")[0];
+      const file = Date.now() + "-" + Math.random().toString(36).slice(2) + (type.includes("mp4") ? ".m4a" : ".webm");
+      const up = await db.storage.from("voices").upload(file, new Blob(chunks, {type}), {contentType:type});
+      if (up.error) return alert("الفوكال ما تبعتش: " + up.error.message);
+      const url = db.storage.from("voices").getPublicUrl(file).data.publicUrl;
+      await insert({name:myName, chat:key, content:"🎤", audio_url:url});
+    };
+    r.start(); rec = r;
+    $("mic").className = "rec"; $("mic").textContent = "⏹️";
+    timer = setTimeout(() => stopRec(true), 60000);
+  } catch (e) {
+    alert("الميكروفون ما خدمش: " + e.name);
+  } finally { asking = false; }
+}
+function stopRec(send) {
+  if (!rec) return;
+  clearTimeout(timer); keep = send; rec.stop(); rec = null;
+  $("mic").className = ""; $("mic").textContent = "🎤";
+}
+$("mic").onclick = () => rec ? stopRec(true) : startRec();
+
+/* ===== الدامة ===== */
+let board, turn, sel, chain, over, game = 1, count = 0;
+let room = null, roomKey = null, myColor = "w", opponent = "", online = false;
+function newGame() {
+  board = Array.from({length:8}, (_, r) => Array.from({length:8}, (_, c) =>
+    (r + c) % 2 && r !== 3 && r !== 4 ? {c: r < 3 ? "b" : "w", king:false} : null));
+  turn = "w"; sel = null; chain = null; over = false;
+}
+const inside = (r, c) => r >= 0 && r < 8 && c >= 0 && c < 8;
+function movesOf(r, c) {
+  const p = board[r][c], steps = [], caps = [];
+  for (const [dr, dc] of [[1,1],[1,-1],[-1,1],[-1,-1]]) {
+    let y = r + dr, x = c + dc;
+    if (p.king) while (inside(y, x) && !board[y][x]) { steps.push({r:y, c:x}); y += dr; x += dc; }
+    else if (inside(y, x) && !board[y][x] && dr === (p.c === "w" ? -1 : 1)) steps.push({r:y, c:x});
+    if (inside(y, x) && board[y][x] && board[y][x].c !== p.c) {
+      let ny = y + dr, nx = x + dc;
+      while (inside(ny, nx) && !board[ny][nx]) {
+        caps.push({r:ny, c:nx, cap:[y, x]});
+        if (!p.king) break;
+        ny += dr; nx += dc;
+      }
+    }
+  }
+  return {steps, caps};
+}
+function legal() {
+  const all = [];
+  for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
+    if (!board[r][c] || board[r][c].c !== turn) continue;
+    if (chain && (chain[0] !== r || chain[1] !== c)) continue;
+    const m = movesOf(r, c);
+    all.push({r, c, ...m});
+  }
+  const must = all.some(a => a.caps.length);
+  return all.map(a => ({r:a.r, c:a.c, to: must ? a.caps : a.steps})).filter(a => a.to.length);
+}
+function play(r, c) {
+  if (over || !online || turn !== myColor) return;
+  const moves = legal();
+  const mine = sel && moves.find(m => m.r === sel[0] && m.c === sel[1]);
+  const t = mine && mine.to.find(x => x.r === r && x.c === c);
+  if (!t) {
+    if (!chain) sel = moves.some(m => m.r === r && m.c === c) ? [r, c] : null;
+    return draw();
+  }
+  const p = board[sel[0]][sel[1]];
+  board[r][c] = p; board[sel[0]][sel[1]] = null;
+  if (t.cap) {
+    board[t.cap[0]][t.cap[1]] = null;
+    if (movesOf(r, c).caps.length) { chain = [r, c]; sel = [r, c]; return commit(); }
+  }
+  if ((p.c === "w" && r === 0) || (p.c === "b" && r === 7)) p.king = true;
+  turn = turn === "w" ? "b" : "w"; sel = null; chain = null; commit();
+}
+function draw() {
+  const moves = legal();
+  over = !moves.length;
+  const mine = sel && moves.find(m => m.r === sel[0] && m.c === sel[1]);
+  $("turn").textContent = over ? "🏆 ربح " + (turn === "w" ? "الكحل" : "البيض") : (turn === myColor ? "دورك " : "دور " + opponent + " ") + (turn === "w" ? "⚪" : "⚫");
+  $("board").textContent = "";
+  for (let i = 0; i < 64; i++) {
+    const k = myColor === "w" ? i : 63 - i, r = Math.floor(k / 8), c = k % 8;
+    const cell = document.createElement("div");
+    cell.className = "cell" + ((r + c) % 2 ? " dark" : "");
+    if (sel && sel[0] === r && sel[1] === c) cell.classList.add("sel");
+    if (mine && mine.to.some(x => x.r === r && x.c === c)) cell.classList.add("hint");
+    const p = board[r][c];
+    if (p) {
+      const d = document.createElement("div");
+      d.className = "piece " + p.c; d.textContent = p.king ? "♛" : "";
+      cell.appendChild(d);
+    }
+    cell.onclick = () => play(r, c);
+    $("board").appendChild(cell);
+  }
+}
+const state = () => ({board, turn, chain, game, count});
+const storeKey = () => "dama:" + roomKey;
+function commit() {
+  count++;
+  localStorage.setItem(storeKey(), JSON.stringify(state()));
+  sendState(); draw();
+}
+function sendState() {
+  if (room) room.send({type:"broadcast", event:"state", payload:state()});
+}
+function receive(s) {
+  if (s.game < game || (s.game === game && s.count <= count)) return;
+  ({board, turn, chain, game, count} = s);
+  sel = chain;
+  localStorage.setItem(storeKey(), JSON.stringify(s));
+  draw();
+}
+function openGame(f) {
+  if (!db) return alert("ماكانش أنترنت، عاود حل التطبيق");
+  opponent = f;
+  const pair = [myName, f].sort();
+  roomKey = JSON.stringify(pair);
+  myColor = pair[0] === myName ? "w" : "b";
+  const saved = JSON.parse(localStorage.getItem("dama:" + roomKey) || "null");
+  if (saved) ({board, turn, chain, game, count} = saved);
+  else { game = 1; count = 0; newGame(); }
+  sel = chain; online = false;
+  $("vs").textContent = "ضد " + f + (myColor === "w" ? " (أنت ⚪)" : " (أنت ⚫)");
+  $("gameStatus").textContent = "راه يتصل...";
+  go("dama"); draw();
+  room = db.channel("dama:" + roomKey)
+    .on("broadcast", {event:"state"}, m => receive(m.payload))
+    .on("broadcast", {event:"hello"}, () => { $("gameStatus").textContent = f + " دخل 🟢"; sendState(); })
+    .subscribe(s => {
+      online = s === "SUBSCRIBED";
+      $("gameStatus").textContent = online ? "متصل 🟢" : "غير متصل 🔴";
+      if (online) { room.send({type:"broadcast", event:"hello", payload:{}}); sendState(); }
+    });
+}
+function pickFor(open) {
+  if (!friends.length) { alert("زيد صاحبك في الأصدقاء الأول"); return go("friends"); }
+  $("opponents").textContent = "";
+  friends.forEach(f => {
+    const row = document.createElement("div"); row.className = "row";
+    row.textContent = "🎮 " + f; row.onclick = () => open(f);
+    $("opponents").appendChild(row);
+  });
+  go("pick");
+}
+$("openDama").onclick = () => pickFor(openGame);
+
+$("backPick").onclick = () => go("games");
+$("backGames").onclick = () => {
+  if (room) db.removeChannel(room);
+  room = null; online = false; go("games");
+};
+$("restart").onclick = () => {
+  if (!online || !confirm("تعاود من جديد؟")) return;
+  game++; count = 0; newGame(); commit();
+};
+
+/* ===== لودو ===== */
+const dots = [[], [4], [0,8], [0,4,8], [0,2,6,8], [0,2,4,6,8], [0,2,3,5,6,8]];
+let view = [], busy = false, pieces = [], rid = 0, won = false, audio = null;
+const wait = ms => new Promise(r => setTimeout(r, ms));
+function beep(f, d = .08) {
+  try {
+    audio = audio || new AudioContext(); audio.resume();
+    const o = audio.createOscillator(), g = audio.createGain();
+    o.frequency.value = f; g.gain.value = .08; o.connect(g); g.connect(audio.destination);
+    o.start(); o.stop(audio.currentTime + d);
+  } catch (e) {}
+}
+function face(n) {
+  [...$("roll").children].forEach((d, i) => d.className = dots[n].includes(i) ? "p" : "");
+}
+for (let i = 0; i < 9; i++) $("roll").appendChild(document.createElement("b"));
+const tint = ["#e53935", "#43a047", "#fbc02d", "#1e88e5"];
+const track = [[6,1],[6,2],[6,3],[6,4],[6,5],[5,6],[4,6],[3,6],[2,6],[1,6],[0,6],[0,7],[0,8],
+  [1,8],[2,8],[3,8],[4,8],[5,8],[6,9],[6,10],[6,11],[6,12],[6,13],[6,14],[7,14],[8,14],
+  [8,13],[8,12],[8,11],[8,10],[8,9],[9,8],[10,8],[11,8],[12,8],[13,8],[14,8],[14,7],[14,6],
+  [13,6],[12,6],[11,6],[10,6],[9,6],[8,5],[8,4],[8,3],[8,2],[8,1],[8,0],[7,0],[6,0]];
+const home = [[[7,1],[7,2],[7,3],[7,4],[7,5]], [[1,7],[2,7],[3,7],[4,7],[5,7]],
+  [[7,13],[7,12],[7,11],[7,10],[7,9]], [[13,7],[12,7],[11,7],[10,7],[9,7]]];
+const corner = [[0,0],[0,9],[9,9],[9,0]];
+const safe = [0, 8, 13, 21, 26, 34, 39, 47];
+let lroom = null, lready = false, lkey = "", players = [], ls = null;
+const colorOf = i => players.length === 2 ? i * 2 : i;
+const square = (i, pos) => (colorOf(i) * 13 + pos) % 52;
+const freshLudo = game => ({game, count:0, turn:0, die:null, winner:null, msg:"",
+  pos:players.map(() => [-1, -1, -1, -1])});
+const canMove = (pos, die) => pos === -1 ? die === 6 : pos + die <= 56;
+const nextTurn = () => { ls.turn = (ls.turn + 1) % players.length; };
+const myTurn = () => lready && !busy && ls.winner === null && players[ls.turn] === myName;
+
+function ludoSend() {
+  if (lroom) lroom.send({type:"broadcast", event:"state", payload:ls});
+}
+function ludoCommit() {
+  ls.count++;
+  localStorage.setItem("ludo:" + lkey, JSON.stringify(ls));
+  ludoSend(); ludoDraw();
+}
+function ludoReceive(n) {
+  if (n.game < ls.game || (n.game === ls.game && n.count <= ls.count)) return;
+  ls = n;
+  localStorage.setItem("ludo:" + lkey, JSON.stringify(ls));
+  ludoDraw();
+}
+$("roll").onclick = () => {
+  if (!myTurn() || ls.die) return;
+  const die = 1 + Math.floor(Math.random() * 6);
+  ls.last = die; ls.rid = (ls.rid || 0) + 1;
+  ls.sixes = die === 6 ? (ls.sixes || 0) + 1 : 0;
+  ls.msg = myName + " رمى " + die;
+  if (ls.sixes === 3) { ls.msg += ": ثلاثة ستات، راح الدور"; ls.sixes = 0; nextTurn(); }
+  else if (ls.pos[ls.turn].some(p => canMove(p, die))) ls.die = die;
+  else { ls.msg += " وما عندو ما يحرك"; if (die !== 6) nextTurn(); else ls.msg += "، عاود"; }
+  ludoCommit();
+};
+function movePiece(k) {
+  if (!myTurn() || !ls.die) return;
+  const i = ls.turn, die = ls.die, p = ls.pos[i][k];
+  if (!canMove(p, die)) return;
+  const to = p === -1 ? 0 : p + die;
+  ls.pos[i][k] = to; ls.die = null;
+  let bonus = to === 56;
+  if (to <= 50 && !safe.includes(square(i, to))) {
+    ls.pos.forEach((list, j) => {
+      if (j === i) return;
+      list.forEach((q, n) => {
+        if (q >= 0 && q <= 50 && square(j, q) === square(i, to)) {
+          list[n] = -1; bonus = true; ls.msg = myName + " كلا حجرة " + players[j] + " 💥";
+        }
+      });
+    });
+  }
+  if (ls.pos[i].every(q => q === 56)) ls.winner = i;
+  else if (die !== 6 && !bonus) { ls.sixes = 0; nextTurn(); }
+  ludoCommit();
+}
+function buildBoard() {
+  const board = $("ludoBoard"), layer = $("layer"), cells = [];
+  board.textContent = ""; layer.textContent = "";
+  for (let r = 0; r < 15; r++) for (let c = 0; c < 15; c++) {
+    const d = el("div", "l");
+    corner.forEach(([y, x], n) => {
+      if (r >= y && r < y + 6 && c >= x && c < x + 6) { d.style.background = tint[n]; d.style.borderColor = "transparent"; }
+    });
+    cells.push(d); board.appendChild(d);
+  }
+  const at = ([r, c]) => cells[r * 15 + c];
+  safe.forEach(n => { at(track[n]).textContent = "★"; });
+  home.forEach((list, n) => list.forEach(x => { at(x).style.background = tint[n]; }));
+  [0, 13, 26, 39].forEach((n, i) => { at(track[n]).style.background = tint[i]; at(track[n]).style.color = "#fff"; });
+  const put = (node, x, y) => { node.style.left = x / .15 + "%"; node.style.top = y / .15 + "%"; layer.appendChild(node); };
+  layer.appendChild(Object.assign(el("div"), {id:"center"}));
+  corner.forEach(([y, x], n) => {
+    put(el("div", "base"), x + 1, y + 1);
+    for (const [a, b] of spots(n)) { const sp = el("div", "spot"); sp.style.background = tint[n]; put(sp, b + .1, a + .1); }
+  });
+  pieces = players.map((_, i) => [0,1,2,3].map(k => {
+    const t = el("button", "t"); t.style.backgroundColor = tint[colorOf(i)];
+    t.onclick = () => movePiece(k); layer.appendChild(t); return t;
+  }));
+}
+function spots(color) {
+  const [y, x] = corner[color];
+  return [[y+1.6,x+1.6],[y+1.6,x+3.4],[y+3.4,x+1.6],[y+3.4,x+3.4]];
+}
+function place() {
+  const used = {};
+  const list = [];
+  view.forEach((row, i) => row.forEach((p, k) => {
+    const color = colorOf(i);
+    let r, c;
+    if (p === -1) [r, c] = spots(color)[k];
+    else if (p === 56) {
+      const [dy, dx] = [[0,-.9],[-.9,0],[0,.9],[.9,0]][color];
+      r = 7 + dy; c = 7 + dx;
+    } else [r, c] = p > 50 ? home[color][p - 51] : track[square(i, p)];
+    const key = r + "," + c;
+    used[key] = (used[key] || 0) + 1;
+    list.push({t:pieces[i][k], r, c, key, i, k, p});
+  }));
+  const index = {};
+  list.forEach(o => {
+    const n = index[o.key] = (index[o.key] || 0) + 1, total = used[o.key];
+    const shift = total > 1 ? (n - (total + 1) / 2) * Math.min(.3, .8 / total) : 0;
+    o.t.style.left = (o.c + .5 + shift) / .15 + "%";
+    o.t.style.top = (o.r + .5 + shift / 2) / .15 + "%";
+    const can = !!(myTurn() && ls.die && o.i === ls.turn && canMove(o.p, ls.die));
+    o.t.classList.toggle("can", can);
+    o.t.style.pointerEvents = can ? "auto" : "none";
+  });
+}
+async function animate() {
+  if (busy) return;
+  busy = true;
+  const room = lkey;
+  if (ls.rid && ls.rid !== rid) {
+    rid = ls.rid; $("roll").classList.add("spin"); beep(300, .15);
+    for (let n = 0; n < 6; n++) { face(1 + n % 6); await wait(70); }
+    $("roll").classList.remove("spin"); face(ls.last);
+  }
+  let moving = true;
+  while (moving && room === lkey) {
+    moving = false;
+    view.forEach((row, i) => row.forEach((p, k) => {
+      const goal = ls.pos[i][k];
+      if (goal === p || goal === -1) return;
+      row[k] = p === -1 || goal < p ? goal : p + 1;
+      moving = true;
+    }));
+    if (moving) { beep(600); place(); await wait(140); }
+  }
+  if (room === lkey) {
+    if (view.some((row, i) => row.some((p, k) => p !== ls.pos[i][k]))) {
+      beep(150, .3); if (navigator.vibrate) navigator.vibrate(150);
+      view = ls.pos.map(x => [...x]);
+    }
+  }
+  busy = false;
+  if (room !== lkey || (ls.rid || 0) !== rid || view.some((row, i) => row.some((p, k) => p !== ls.pos[i][k]))) return animate();
+  ludoStatic();
+}
+function ludoStatic() {
+  place();
+  $("players").textContent = "";
+  players.forEach((n, i) => {
+    const card = el("div", "pl" + (i === ls.turn && ls.winner === null ? " on" : "")), dot = el("i");
+    dot.style.background = tint[colorOf(i)];
+    card.append(dot, el("span", "", (n === myName ? "أنت" : n) + " · 🏠 " + ls.pos[i].filter(p => p === 56).length + "/4"));
+    $("players").appendChild(card);
+  });
+  const who = players[ls.turn] === myName ? "دورك" : "دور " + players[ls.turn];
+  $("ludoInfo").textContent = "";
+  $("ludoInfo").append(el("div", "", ls.winner !== null ? "🏆 ربح " + players[ls.winner] : who + (ls.die ? "، حرّك حجرة" : "، ارمي النرد")), el("small", "", ls.msg));
+  $("roll").disabled = !myTurn() || !!ls.die;
+  if (ls.winner === null) { won = false; $("win").hidden = true; }
+  else if (!won) {
+    won = true; $("winText").textContent = "🏆🎉 ربح " + players[ls.winner]; $("win").hidden = false;
+    [523, 659, 784].forEach((f, n) => setTimeout(() => beep(f, .2), n * 200));
+  }
+  // حركة وحدة ممكنة: تتحرك وحدها
+  if (myTurn() && ls.die) {
+    const options = ls.pos[ls.turn].map((p, k) => ({p, k})).filter(o => canMove(o.p, ls.die));
+    if (new Set(options.map(o => o.p)).size === 1) {
+      const c = ls.count, room = lkey;
+      setTimeout(() => { if (room === lkey && ls.count === c) movePiece(options[0].k); }, 500);
+    }
+  }
+}
+function ludoDraw() {
+  if (busy) return;
+  animate();
+}
+$("winClose").onclick = () => { $("win").hidden = true; };
+function openLudo(list) {
+  if (!db) return alert("ماكانش أنترنت، عاود حل التطبيق");
+  players = [...list].sort(); lkey = JSON.stringify(players);
+  const saved = JSON.parse(localStorage.getItem("ludo:" + lkey) || "null");
+  ls = saved || freshLudo(1); lready = false;
+  view = ls.pos.map(x => [...x]); rid = ls.rid || 0; won = false; $("win").hidden = true;
+  buildBoard(); face(ls.last || 1);
+  $("ludoStatus").textContent = "راه يتصل...";
+  go("ludo"); ludoDraw();
+  lroom = db.channel("ludo:" + lkey)
+    .on("broadcast", {event:"state"}, m => ludoReceive(m.payload))
+    .on("broadcast", {event:"hello"}, ludoSend)
+    .subscribe(s => {
+      lready = s === "SUBSCRIBED";
+      $("ludoStatus").textContent = (lready ? "متصل 🟢 · " : "غير متصل 🔴 · ") + players.join("، ");
+      ludoDraw();
+      if (lready) { lroom.send({type:"broadcast", event:"hello", payload:{}}); ludoSend(); }
+    });
+}
+$("openLudo").onclick = () => {
+  const options = friends.map(f => ({title:"🎮 " + f, list:[myName, f]}));
+  const done = new Set();
+  recent.forEach(m => {
+    const g = groupOf(m.chat);
+    if (!g || done.has(m.chat) || !g.m.includes(myName) || g.m.length > 4) return;
+    done.add(m.chat); options.push({title:"👥 " + g.n, list:g.m});
+  });
+  if (!options.length) { alert("زيد صاحبك في الأصدقاء الأول"); return go("friends"); }
+  $("opponents").textContent = "";
+  options.forEach(o => {
+    const row = el("div", "row", o.title); row.onclick = () => openLudo(o.list);
+    $("opponents").appendChild(row);
+  });
+  go("pick");
+};
+$("backLudo").onclick = () => {
+  if (lroom) db.removeChannel(lroom);
+  lroom = null; lready = false; lkey = ""; go("games");
+};
+$("ludoRestart").onclick = () => {
+  if (!lready || !confirm("تعاود من جديد؟")) return;
+  ls = freshLudo(ls.game + 1); ludoCommit();
+};
+
+if (myName) { drawFriends(); go("chats"); watch(); } else go("login");
+</script>
+</body>
+</html>
