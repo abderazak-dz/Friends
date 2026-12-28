@@ -82,6 +82,12 @@ body{background:#000}
 @keyframes spin{50%{transform:rotate(180deg) scale(1.2)}100%{transform:rotate(360deg)}}
 #win{position:fixed;inset:0;background:#000c;display:grid;place-content:center;text-align:center;gap:16px;font-size:28px;z-index:20;padding:20px}
 </style>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#128c7e">
+<link rel="apple-touch-icon" href="icon-192.png">
+<script>
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+</script>
 </head>
 <body>
 
