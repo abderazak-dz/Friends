@@ -4,52 +4,53 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
 <title>شات الصحاب</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap">
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
-body{background:#0b141a;color:#e9edef;height:100vh;height:100dvh;display:flex;flex-direction:column}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Rubik,system-ui,sans-serif}
+body{background:#15121f;color:#e9edef;height:100vh;height:100dvh;display:flex;flex-direction:column}
 [hidden]{display:none!important}
-input{font-size:16px;border:none;outline:none;background:#2a3942;color:#fff;padding:13px 18px;border-radius:25px;min-width:0}
-button{font-size:16px;border:none;background:#00a884;color:#fff;padding:12px 18px;border-radius:25px;font-weight:bold}
+input{font-size:16px;border:none;outline:none;background:#262136;color:#fff;padding:13px 18px;border-radius:25px;min-width:0}
+button{font-size:16px;border:none;background:#6d4aff;color:#fff;padding:12px 18px;border-radius:25px;font-weight:bold}
 button.flat{background:transparent;padding:8px}
 .screen{flex:1;display:flex;flex-direction:column;min-height:0}
-header{display:flex;align-items:center;gap:10px;background:#202c33;padding:12px 14px;min-height:64px}
+header{display:flex;align-items:center;gap:10px;background:#262136;padding:12px 14px;min-height:64px}
 header .title{flex:1}
-header small{display:block;color:#8696a0;font-weight:normal}
+header small{display:block;color:#bdb6d6;font-weight:normal}
 .list{flex:1;overflow-y:auto}
-.row{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid #202c33}
+.row{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid #262136}
 .row .name{flex:1;font-size:18px}
-.avatar{width:46px;height:46px;border-radius:50%;background:#00a884;display:grid;place-items:center;font-size:22px;font-weight:bold}
-.bar{display:flex;gap:8px;padding:8px;background:#111b21}
+.avatar{width:46px;height:46px;border-radius:50%;background:#6d4aff;display:grid;place-items:center;font-size:22px;font-weight:bold}
+.bar{display:flex;gap:8px;padding:8px;background:#15121f}
 .bar input{flex:1}
-nav{display:flex;background:#202c33}
-nav button{flex:1;background:transparent;border-radius:0;color:#8696a0;padding:14px}
-nav button.on{color:#00a884}
+nav{display:flex;background:#262136}
+nav button{flex:1;background:transparent;border-radius:0;color:#bdb6d6;padding:14px}
+nav button.on{color:#6d4aff}
 #login{justify-content:center;align-items:center;gap:16px;padding:24px}
 #login input,#login button{width:100%;max-width:320px;text-align:center}
 #messages{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:6px}
-.msg{max-width:85%;align-self:flex-end;background:#202c33;padding:7px 12px;border-radius:14px;overflow-wrap:anywhere;white-space:pre-wrap}
-.msg.me{align-self:flex-start;background:#005c4b}
+.msg{max-width:85%;align-self:flex-end;background:#262136;padding:7px 12px;border-radius:14px;overflow-wrap:anywhere;white-space:pre-wrap}
+.msg.me{align-self:flex-start;background:#6d4aff}
 .msg time{display:block;font-size:11px;color:#ffffff80;text-align:left}
 .msg audio{display:block;width:230px;max-width:100%}
 #mic.rec{background:#e53935}
 #turn{text-align:center;padding:14px;font-size:18px}
 #board{direction:ltr;display:grid;grid-template-columns:repeat(8,1fr);width:min(100vw,60vh);margin:0 auto}
-.cell{aspect-ratio:1;background:#eeeed2;display:grid;place-items:center}
-.cell.dark{background:#769656}
+.cell{aspect-ratio:1;background:#e9e6f5;display:grid;place-items:center}
+.cell.dark{background:#4a4265}
 .cell.sel{background:#f6f669}
 .cell.hint{box-shadow:inset 0 0 0 4px #ffb300}
-.piece{width:76%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:20px;color:gold;box-shadow:0 3px 4px #0008}
-.piece.w{background:#fafafa;color:#c79100}
-.piece.b{background:#222}
-body{background:#000}
-#chats header h1{flex:1;font-size:26px;color:#00c896}
-#search{margin:4px 14px 10px;background:#2c2c2e;flex-shrink:0}
+.piece{width:76%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:20px;box-shadow:0 3px 4px #0008}
+.piece.w{background:#c6f432;color:#15121f}
+.piece.b{background:#ff7a59;color:#15121f}
+body{background:#15121f}
+#chats header h1{flex:1;font-size:26px;color:#c6f432}
+#search{margin:4px 14px 10px;background:#262136;flex-shrink:0}
 #stories{display:flex;gap:14px;overflow-x:auto;padding:4px 14px 10px;flex-shrink:0}
 .story{width:72px;flex-shrink:0;text-align:center;font-size:13px;color:#ccc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .story .avatar{width:68px;height:68px;font-size:28px;margin:0 auto 6px}
 .chips{display:flex;gap:8px;padding:0 14px 8px;flex-shrink:0}
-.chips button{background:#111;color:#999;padding:8px 18px}
-.chips button.on{background:#06352b;color:#2ee6b0}
+.chips button{background:#262136;color:#bdb6d6;padding:8px 18px}
+.chips button.on{background:#c6f432;color:#15121f}
 #inbox .row{border:none}
 .avatar{flex-shrink:0;color:#fff}
 .info{flex:1;min-width:0}
@@ -57,14 +58,14 @@ body{background:#000}
 .info .last{color:#999;font-size:14px;margin-top:4px}
 .unread .info div{font-weight:bold;color:#fff}
 .meta{font-size:12px;color:#999;text-align:center}
-.dot{width:11px;height:11px;border-radius:50%;background:#00c896;margin:8px auto 0}
-#ludo{background:radial-gradient(circle at top,#1d2f6f,#0a0f2c);overflow-y:auto}
+.dot{width:11px;height:11px;border-radius:50%;background:#c6f432;margin:8px auto 0}
+#ludo{background:#15121f;overflow-y:auto}
 #ludo header{background:#0006}
 #players{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:10px}
 .pl{display:flex;align-items:center;gap:7px;background:#ffffff14;border:2px solid transparent;border-radius:14px;padding:6px 12px;font-size:14px}
 .pl i{width:14px;height:14px;border-radius:50%}
 .pl.on{background:#ffffff30;border-color:#fff}
-#wrap{direction:ltr;position:relative;width:min(96vw,56vh);aspect-ratio:1;margin:0 auto;flex-shrink:0;border:6px solid #f4d58d;border-radius:14px;box-shadow:0 10px 30px #000a;background:#fff}
+#wrap{direction:ltr;position:relative;width:min(96vw,56vh);aspect-ratio:1;margin:0 auto;flex-shrink:0;border:4px solid #6d4aff;border-radius:14px;box-shadow:0 10px 30px #000a;background:#fff}
 #ludoBoard{display:grid;grid-template-columns:repeat(15,1fr);grid-template-rows:repeat(15,1fr);width:100%;height:100%}
 .l{border:.5px solid #0002;display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;font-size:12px;color:#777}
 #center{position:absolute;left:40%;top:40%;width:20%;height:20%;background:conic-gradient(from -45deg,#43a047 0 25%,#fbc02d 0 50%,#1e88e5 0 75%,#e53935 0)}
@@ -81,9 +82,36 @@ body{background:#000}
 #roll.spin{animation:spin .5s;opacity:1}
 @keyframes spin{50%{transform:rotate(180deg) scale(1.2)}100%{transform:rotate(360deg)}}
 #win{position:fixed;inset:0;background:#000c;display:grid;place-content:center;text-align:center;gap:16px;font-size:28px;z-index:20;padding:20px}
+
+header{background:#15121f}
+header h1,header .title strong,strong.title{font-size:24px;font-weight:800}
+nav{background:#15121f;padding:8px 8px 12px;gap:6px}
+nav button{border-radius:16px}
+nav button.on{background:#6d4aff;color:#fff}
+#inbox,#list,#members,#opponents,#games .list{padding:0 14px}
+#inbox .row,#list .row,#members .row,#opponents .row,#games .row{background:#262136;border:none;border-radius:20px;margin-bottom:10px}
+.msg{border-radius:18px;padding:10px 14px;background:#262136}
+.lime{background:#c6f432;color:#15121f}
+.white{background:#fff;color:#15121f}
+.red{background:#e11d48}
+#party{margin:0 14px 10px;background:#6d4aff;border-radius:24px;padding:16px 20px;text-align:right;flex-shrink:0;display:flex;justify-content:space-between;align-items:center}
+#party b{font-size:20px}
+#party span{background:#c6f432;color:#15121f;border-radius:20px;padding:8px 18px}
+#room{padding:24px 20px;gap:18px;overflow-y:auto}
+#room h1{font-size:30px;font-weight:800}
+#roomInfo{color:#c6f432}
+#people{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:20px;align-content:start;justify-items:center}
+.person{text-align:center;max-width:130px;overflow:hidden}
+.person .avatar{width:112px;height:112px;font-size:42px;margin:0 auto 8px;border:6px solid transparent}
+.person.talk .avatar{border-color:#c6f432}
+.two{display:flex;gap:12px}
+.two button{flex:1;min-height:52px}
+#callbar{display:flex;gap:8px;padding:8px;background:#262136;align-items:center}
+#callbar b{flex:1;color:#c6f432;font-size:14px}
+#callbar button{padding:10px 14px;font-size:14px}
 </style>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#128c7e">
+<meta name="theme-color" content="#15121f">
 <link rel="apple-touch-icon" href="icon-192.png">
 <script>
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
@@ -99,7 +127,8 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
 </form>
 
 <div id="chats" class="screen" hidden>
-  <header style="background:#000"><h1>صحاب</h1><button class="flat" data-tab="friends">📝</button></header>
+  <header style="background:#15121f"><h1>صحابك</h1><button class="flat" data-tab="friends">📝</button></header>
+  <button id="party"><b>سهرة الصحاب</b><span>ادخل</span></button>
   <input id="search" placeholder="🔍 حوس على صاحبك">
   <div id="stories"></div>
   <div class="chips"><button id="all" class="on">الكل</button><button id="unread">غير مقروءة</button></div>
@@ -121,7 +150,7 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
 </form>
 
 <div id="chat" class="screen" hidden>
-  <header><button class="flat" id="back">➡️</button><div class="title"><strong id="friendTitle"></strong><small id="status"></small></div></header>
+  <header><button class="flat" id="back">➡️</button><div class="title"><strong id="friendTitle"></strong><small id="status"></small></div><button class="lime" id="call">📞 اتصل</button></header>
   <div id="messages"></div>
   <form class="bar" id="send"><input id="text" placeholder="رسالة" autocomplete="off" maxlength="1000"><button type="button" id="mic">🎤</button><button>ابعث</button></form>
 </div>
@@ -129,8 +158,8 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
 <div id="games" class="screen" hidden>
   <header><strong class="title">الألعاب</strong></header>
   <div class="list">
-    <div class="row" id="openDama"><div class="avatar">⚫</div><div class="name">الدامة<small style="display:block;color:#8696a0;font-size:13px">العب مع صاحبك عن بعد</small></div></div>
-    <div class="row" id="openLudo"><div class="avatar">🎲</div><div class="name">لودو<small style="display:block;color:#8696a0;font-size:13px">من 2 حتى لـ4 لاعبين</small></div></div>
+    <div class="row" id="openDama"><div class="avatar">⚫</div><div class="name">الدامة<small style="display:block;color:#bdb6d6;font-size:13px">العب مع صاحبك عن بعد</small></div></div>
+    <div class="row" id="openLudo"><div class="avatar">🎲</div><div class="name">لودو<small style="display:block;color:#bdb6d6;font-size:13px">من 2 حتى لـ4 لاعبين</small></div></div>
   </div>
 </div>
 
@@ -154,6 +183,17 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
   <div id="board"></div>
 </div>
 
+<div id="room" class="screen" hidden>
+  <div><h1 id="roomTitle"></h1><div id="roomInfo"></div></div>
+  <div id="people"></div>
+  <button class="white" id="hear" hidden>اضغط باش تسمع</button>
+  <div class="two"><button class="lime" id="roomDama">ضامة</button><button class="white" id="roomLudo">لودو</button></div>
+  <div class="two"><button id="mute">سكّت الميكرو</button><button class="red" id="leave">خروج</button></div>
+</div>
+<div id="audios" hidden></div>
+
+<div id="callbar" hidden><b>🎙️ راك في السهرة</b><button class="lime" id="toRoom">رجوع</button><button id="mute2">سكّت</button><button class="red" id="leave2">خروج</button></div>
+
 <nav id="nav" hidden><button data-tab="chats">💬 الدردشات</button><button data-tab="friends">👥 الأصدقاء</button><button data-tab="games">🎮 الألعاب</button></nav>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -167,11 +207,13 @@ let myName = localStorage.getItem("name");
 let friends = JSON.parse(localStorage.getItem("friends") || "[]");
 let friend = null, chatKey = null, channel = null;
 const shown = new Set();
+let voice = null; // السهرة المفتوحة
 
 function go(screen) {
   document.querySelectorAll(".screen").forEach(s => s.hidden = s.id !== screen);
   $("nav").hidden = !["chats", "friends", "games"].includes(screen);
   if (screen === "chats") refresh();
+  $("callbar").hidden = !voice || screen === "room" || screen === "login";
   document.querySelectorAll("#nav button").forEach(b => b.classList.toggle("on", b.dataset.tab === screen));
 }
 document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => go(b.dataset.tab));
@@ -180,7 +222,7 @@ document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => go(b.data
 function drawFriends() {
   $("me").textContent = "أنت: " + myName;
   $("list").textContent = "";
-  if (!friends.length) $("list").innerHTML = '<p style="padding:30px;text-align:center;color:#8696a0">مازال ما زدت حتى صاحب.<br>اكتب اسمو لتحت واضغط زيد.</p>';
+  if (!friends.length) $("list").innerHTML = '<p style="padding:30px;text-align:center;color:#bdb6d6">مازال ما زدت حتى صاحب.<br>اكتب اسمو لتحت واضغط زيد.</p>';
   friends.forEach(f => {
     const row = document.createElement("div"); row.className = "row";
     const av = document.createElement("div"); av.className = "avatar"; av.textContent = f[0];
@@ -210,7 +252,7 @@ $("login").onsubmit = e => {
   if (!n) return;
   myName = n; localStorage.setItem("name", n); drawFriends(); go("chats"); watch();
 };
-$("rename").onclick = () => { $("myname").value = myName; go("login"); $("nav").hidden = true; };
+$("rename").onclick = () => { leaveRoom(); $("myname").value = myName; go("login"); $("nav").hidden = true; };
 
 /* ===== القائمة الرئيسية ===== */
 const seen = JSON.parse(localStorage.getItem("seen") || "{}");
@@ -326,7 +368,7 @@ function show(m) {
   const div = document.createElement("div");
   div.className = "msg" + (m.name === myName ? " me" : "");
   if (groupOf(m.chat) && m.name !== myName) {
-    const who = el("b", "", m.name); who.style.cssText = "display:block;font-size:13px;color:#2ee6b0"; div.appendChild(who);
+    const who = el("b", "", m.name); who.style.cssText = "display:block;font-size:13px;color:#c6f432"; div.appendChild(who);
   }
   if (m.audio_url) {
     const a = document.createElement("audio");
@@ -468,7 +510,7 @@ function draw() {
   const moves = legal();
   over = !moves.length;
   const mine = sel && moves.find(m => m.r === sel[0] && m.c === sel[1]);
-  $("turn").textContent = over ? "🏆 ربح " + (turn === "w" ? "الكحل" : "البيض") : (turn === myColor ? "دورك " : "دور " + opponent + " ") + (turn === "w" ? "⚪" : "⚫");
+  $("turn").textContent = over ? "🏆 ربح " + (turn === "w" ? "البرتقالي" : "الأخضر") : (turn === myColor ? "دورك " : "دور " + opponent + " ") + (turn === "w" ? "🟢" : "🟠");
   $("board").textContent = "";
   for (let i = 0; i < 64; i++) {
     const k = myColor === "w" ? i : 63 - i, r = Math.floor(k / 8), c = k % 8;
@@ -513,7 +555,7 @@ function openGame(f) {
   if (saved) ({board, turn, chain, game, count} = saved);
   else { game = 1; count = 0; newGame(); }
   sel = chain; online = false;
-  $("vs").textContent = "ضد " + f + (myColor === "w" ? " (أنت ⚪)" : " (أنت ⚫)");
+  $("vs").textContent = "ضد " + f + (myColor === "w" ? " (أنت 🟢)" : " (أنت 🟠)");
   $("gameStatus").textContent = "راه يتصل...";
   go("dama"); draw();
   room = db.channel("dama:" + roomKey)
@@ -787,6 +829,182 @@ $("ludoRestart").onclick = () => {
   if (!lready || !confirm("تعاود من جديد؟")) return;
   ls = freshLudo(ls.game + 1); ludoCommit();
 };
+
+/* ===== السهرة (هدرة مباشرة) ===== */
+const ICE = {iceServers:[{urls:"stun:stun.l.google.com:19302"}]};
+let joining = false;
+async function joinRoom(title, key) {
+  if (joining) return;
+  if (voice) { if (voice.key === key) return go("room"); leaveRoom(); }
+  if (!db) return alert("ماكانش أنترنت");
+  joining = true;
+  let stream;
+  try { stream = await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true, noiseSuppression:true}}); }
+  catch (e) { joining = false; return alert("الميكروفون ما خدمش: " + e.name); }
+  joining = false;
+  const g = groupOf(key);
+  const v = voice = {key, title, stream, muted:false, id:Math.random().toString(36).slice(2), peers:new Map(),
+    members: g ? g.m : JSON.parse(key), ctx:null, meters:new Map(), timer:null, ready:false};
+  try { v.ctx = new AudioContext(); v.ctx.resume(); meter(v, v.id, stream); } catch (e) {}
+  v.channel = db.channel("voice:" + key)
+    .on("broadcast", {event:"sig"}, m => signal(v, m.payload))
+    .subscribe(s => {
+      if (voice !== v) return;
+      v.ready = s === "SUBSCRIBED";
+      if (v.ready) sig(v, {type:"hello"});
+      drawRoom();
+    });
+  v.timer = setInterval(speaking, 200);
+  $("roomTitle").textContent = g ? title : "سهرة مع " + title;
+  go("room"); drawRoom(); muteLabel();
+  // إذا ما كان حتى واحد، نعلمو الصحاب برسالة في المحادثة
+  setTimeout(() => {
+    if (voice === v && v.ready && !v.peers.size) db.from("messages").insert({name:myName, chat:key, content:"📞 راني في السهرة، ادخلو"}).then(() => {});
+  }, 3000);
+}
+function sig(v, data) { v.channel.send({type:"broadcast", event:"sig", payload:{...data, from:v.id, name:myName}}); }
+function peer(v, id, name) {
+  let p = v.peers.get(id);
+  if (p) return p;
+  const pc = new RTCPeerConnection(ICE);
+  p = {pc, name, ice:[], audio:document.createElement("audio")};
+  p.audio.autoplay = true; $("audios").appendChild(p.audio);
+  v.peers.set(id, p);
+  v.stream.getTracks().forEach(t => pc.addTrack(t, v.stream));
+  pc.onicecandidate = e => { if (e.candidate && voice === v) sig(v, {type:"ice", to:id, candidate:e.candidate.toJSON()}); };
+  pc.ontrack = e => {
+    p.audio.srcObject = e.streams[0];
+    p.audio.play().catch(() => { $("hear").hidden = false; });
+    meter(v, id, e.streams[0]);
+  };
+  pc.onconnectionstatechange = () => {
+    if (pc.connectionState === "failed" || pc.connectionState === "closed") drop(v, id);
+    else drawRoom();
+  };
+  drawRoom();
+  return p;
+}
+async function signal(v, m) {
+  if (voice !== v || (m.to && m.to !== v.id) || !v.members.includes(m.name)) return;
+  try {
+    if (m.type === "bye") return drop(v, m.from);
+    if (m.type === "hello") {
+      drop(v, m.from);
+      const p = peer(v, m.from, m.name);
+      await p.pc.setLocalDescription(await p.pc.createOffer());
+      return sig(v, {type:"offer", to:m.from, sdp:p.pc.localDescription.toJSON()});
+    }
+    const p = peer(v, m.from, m.name);
+    if (m.type === "ice") {
+      if (p.pc.remoteDescription) await p.pc.addIceCandidate(m.candidate); else p.ice.push(m.candidate);
+      return;
+    }
+    await p.pc.setRemoteDescription(m.sdp);
+    for (const c of p.ice.splice(0)) await p.pc.addIceCandidate(c);
+    if (m.type === "offer") {
+      await p.pc.setLocalDescription(await p.pc.createAnswer());
+      sig(v, {type:"answer", to:m.from, sdp:p.pc.localDescription.toJSON()});
+    }
+  } catch (e) { console.warn(e); }
+}
+function drop(v, id) {
+  const p = v.peers.get(id);
+  if (!p) return;
+  v.peers.delete(id); v.meters.delete(id);
+  p.pc.onconnectionstatechange = null; p.pc.close(); p.audio.remove();
+  if (voice === v) drawRoom();
+}
+function meter(v, id, stream) {
+  if (!v.ctx) return;
+  const a = v.ctx.createAnalyser(); a.fftSize = 256;
+  v.ctx.createMediaStreamSource(stream).connect(a);
+  v.meters.set(id, a);
+}
+function speaking() {
+  if (!voice) return;
+  const data = new Uint8Array(128);
+  document.querySelectorAll(".person").forEach(el => {
+    const a = voice.meters.get(el.dataset.id);
+    if (!a) return;
+    a.getByteFrequencyData(data);
+    const loud = data.reduce((n, x) => n + x, 0) / data.length > 18;
+    el.classList.toggle("talk", loud && !(el.dataset.id === voice.id && voice.muted));
+  });
+}
+function drawRoom() {
+  if (!voice) return;
+  $("people").textContent = "";
+  const add = (id, name, note) => {
+    const d = el("div", "person"); d.dataset.id = id;
+    const a = avatar(name === "أنت" ? myName : name);
+    d.append(a, el("div", "", name), el("small", "", note)); $("people").appendChild(d);
+  };
+  add(voice.id, "أنت", voice.muted ? "الميكرو ساكت" : "");
+  voice.peers.forEach((p, id) => add(id, p.name, p.pc.connectionState === "connected" ? "" : "يتصل..."));
+  $("roomInfo").textContent = !voice.ready ? "راه يتصل..." : voice.peers.size ? (voice.peers.size + 1) + " في السهرة" : "استنى صحابك يدخلو";
+}
+function muteLabel() {
+  const m = !!voice && voice.muted;
+  $("mute").textContent = m ? "حلّ الميكرو" : "سكّت الميكرو";
+  $("mute2").textContent = m ? "حلّ" : "سكّت";
+}
+function toggleMute() {
+  if (!voice) return;
+  voice.muted = !voice.muted;
+  voice.stream.getAudioTracks().forEach(t => t.enabled = !voice.muted);
+  muteLabel(); drawRoom();
+}
+function leaveRoom() {
+  const v = voice;
+  if (!v) return;
+  sig(v, {type:"bye"});
+  [...v.peers.keys()].forEach(id => drop(v, id));
+  voice = null; clearInterval(v.timer);
+  v.stream.getTracks().forEach(t => t.stop());
+  if (v.ctx) v.ctx.close();
+  setTimeout(() => db.removeChannel(v.channel), 300);
+  $("callbar").hidden = true; $("hear").hidden = true;
+}
+function closeGame() {
+  if (!$("dama").hidden) $("backGames").onclick();
+  else if (!$("ludo").hidden) $("backLudo").onclick();
+}
+function pickList(list) {
+  $("opponents").textContent = "";
+  list.forEach(o => {
+    const row = el("div", "row", o.title); row.onclick = o.run;
+    $("opponents").appendChild(row);
+  });
+  go("pick");
+}
+$("party").onclick = () => {
+  if (voice) return go("room");
+  const options = friends.map(f => ({title:"📞 " + f, run:() => joinRoom(f, keyOf(f))}));
+  const done = new Set();
+  recent.forEach(m => {
+    const g = groupOf(m.chat);
+    if (!g || done.has(m.chat) || !g.m.includes(myName)) return;
+    done.add(m.chat); options.unshift({title:"👥 " + g.n, run:() => joinRoom(g.n, m.chat)});
+  });
+  if (!options.length) { alert("زيد صاحبك في الأصدقاء الأول"); return go("friends"); }
+  pickList(options);
+};
+$("call").onclick = () => { const f = friend, key = chatKey; $("back").onclick(); joinRoom(f, key); };
+$("roomDama").onclick = () => {
+  const others = voice.members.filter(n => n !== myName);
+  if (others.length === 1) openGame(others[0]);
+  else pickList(others.map(n => ({title:"🎮 " + n, run:() => openGame(n)})));
+};
+$("roomLudo").onclick = () => {
+  if (voice.members.length > 4) return alert("لودو حتى لـ4 لاعبين برك");
+  openLudo(voice.members);
+};
+$("mute").onclick = $("mute2").onclick = toggleMute;
+$("leave").onclick = () => { leaveRoom(); go("chats"); };
+$("leave2").onclick = () => { leaveRoom(); $("callbar").hidden = true; };
+$("toRoom").onclick = () => { closeGame(); go("room"); };
+$("hear").onclick = () => { voice && voice.peers.forEach(p => p.audio.play()); if (voice && voice.ctx) voice.ctx.resume(); $("hear").hidden = true; };
+addEventListener("pagehide", leaveRoom);
 
 if (myName) { drawFriends(); go("chats"); watch(); } else go("login");
 </script>
